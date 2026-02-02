@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;700;800&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  
+  /* VibeID World - Deep Space & Neon */
+  --background: #0B1026;
+  --foreground: #F8FAFC;
+  
+  --card: rgba(26, 15, 60, 0.6);
+  --card-foreground: #F8FAFC;
+  
+  --popover: #1A0F3C;
+  --popover-foreground: #F8FAFC;
+  
+  --primary: #06B6D4; /* Cyan */
+  --primary-foreground: #0B1026;
+  
+  --secondary: #8B5CF6; /* Purple */
+  --secondary-foreground: #FFFFFF;
+  
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #94A3B8;
+  
+  --accent: #F472B6; /* Pink */
+  --accent-foreground: #0B1026;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #06B6D4;
+  
+  --chart-1: #06B6D4;
+  --chart-2: #8B5CF6;
+  --chart-3: #F472B6;
+  --chart-4: #F97316;
+  --chart-5: #84CC16;
+  
+  --sidebar: #0B1026;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #06B6D4;
+  --sidebar-primary-foreground: #0B1026;
+  --sidebar-accent: rgba(255, 255, 255, 0.05);
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #06B6D4;
+}
+
+.dark {
+  /* Same as root since we are enforcing the dark theme vibe */
+  --background: #0B1026;
+  --foreground: #F8FAFC;
+  --card: rgba(26, 15, 60, 0.6);
+  --card-foreground: #F8FAFC;
+  --popover: #1A0F3C;
+  --popover-foreground: #F8FAFC;
+  --primary: #06B6D4;
+  --primary-foreground: #0B1026;
+  --secondary: #8B5CF6;
+  --secondary-foreground: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #94A3B8;
+  --accent: #F472B6;
+  --accent-foreground: #0B1026;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #06B6D4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    cursor: none; /* Hide default cursor for custom one */
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, #0B1026 0%, #1A0F3C 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-panel {
+    @apply bg-[#1A0F3C]/60 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+  
+  .glass-button {
+    @apply bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md transition-all duration-300;
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  }
+  
+  .neon-box {
+    box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin 12s linear infinite;
+  }
+  
+  .custom-cursor {
+    @apply fixed pointer-events-none z-[9999] rounded-full mix-blend-screen;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+  }
+  
+  .custom-cursor.hovering {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  }
+
+  /* 3D Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Layered Shadows for Depth */
+  .shadow-3d {
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.1), 
+      0 4px 8px rgba(0,0,0,0.1), 
+      0 8px 16px rgba(0,0,0,0.1), 
+      0 16px 32px rgba(0,0,0,0.1);
+  }
+
+  .shadow-3d-primary {
+    box-shadow: 
+      0 0 20px -5px var(--primary),
+      0 10px 40px -10px var(--primary),
+      inset 0 0 20px -15px var(--primary);
+  }
+
+  .shadow-3d-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .shadow-3d-hover:hover {
+    box-shadow: 
+      0 20px 40px -10px rgba(0,0,0,0.3),
+      0 0 20px -5px var(--primary);
+  }
+
+  /* Floating Animation with Tilt */
+  .animate-float-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+  
+  .animate-float-reverse {
+    animation: float-reverse 7s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotateX(2deg); }
+  50% { transform: translateY(-20px) rotateX(-2deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0) rotateY(-2deg); }
+  50% { transform: translateY(15px) rotateY(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; filter: brightness(1) blur(40px); }
+  50% { opacity: 0.3; filter: brightness(1.2) blur(60px); }
+}
