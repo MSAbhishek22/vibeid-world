@@ -4,10 +4,38 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
+    <title>VibeID World</title>
+  
+<style id="hero3d-style">
+.hero3d-wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+.hero3d-box{position:relative;border-radius:16px;overflow:hidden;background:#0b1020}
+#hero3d{display:block;width:100%;height:min(54vh,420px);min-height:260px;cursor:grab}
+.hero3d-cap{padding:10px 14px;font-size:14px;opacity:.85;text-align:center}
+.scroll-cue{display:block;text-align:center;padding:10px;font-size:15px;text-decoration:none}
+.landing-pso{max-width:1100px;margin:10px auto 26px;padding:0 16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.landing-pso section{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:16px}
+.landing-pso h2{margin:0 0 8px;font-size:19px}
+.landing-pso p{margin:0;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+</style>
+</head>
   <body>
-    <div id="root"></div>
+    
+<main id="landing" style="font-family:system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:28px 16px">
+ <h1 style="font-size:32px;margin:0 0 8px">VibeID World</h1>
+ <p style="font-size:17px;line-height:1.55;margin:0">A digital world of linked zones — the Entry, the Builder, the Mind and Neural Connect.</p>
+</main>
+
+<div class="hero3d-wrap" id="hero3d-wrap">
+ <div class="hero3d-box"><canvas id="hero3d" aria-label="Interactive 3D scene"></canvas></div>
+ <p class="hero3d-cap">The world in 3D: one portal, and four orbs for the Entry, the Builder, the Mind and Neural Connect. Drag to turn it.</p>
+ <a class="scroll-cue" href="#app-pso">&#8595; Scroll to explore</a>
+</div>
+<div class="landing-pso" id="app-pso">
+<section><h2>The problem</h2><p>Most software is a static grid of screens. You adapt to the tool, and your identity inside it is just another account entry.</p></section>
+<section><h2>The solution</h2><p>VibeID World is a set of linked zones — the Entry, the Builder, the Mind and Neural Connect — where you make things, reflect, and connect from one place.</p></section>
+<section><h2>The outcome</h2><p>You move through the zones as one visitor with one identity, instead of starting again at every screen. The full app runs locally from this repo; this page is its front door.</p></section>
+</div><div id="root"></div>
     <script>
         // Post errors to parent window (for Surgent preview integration)
         window._errorsSent = new Set();
@@ -56,5 +84,45 @@
         });
     </script>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+  
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" id="hero3d-module">
+try{
+ const THREE=await import('three').catch(()=>null);
+ const canvas=document.getElementById('hero3d');
+ if(THREE&&canvas){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(45,2,0.1,100); camera.position.set(0,1.6,9);
+  scene.add(new THREE.AmbientLight(0xffffff,0.7));
+  const key=new THREE.PointLight(0xffffff,60); key.position.set(4,6,6); scene.add(key);
+  const group=new THREE.Group(); scene.add(group);
+  const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.35,metalness:.15},o||{}));
+  const sph=(c,r)=>new THREE.Mesh(new THREE.SphereGeometry(r,24,18),M(c));
+  const box=(c,w,h,d)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));
+  const line=(a,b,c)=>{const g=new THREE.BufferGeometry().setFromPoints([a,b]);return new THREE.Line(g,new THREE.LineBasicMaterial({color:c||0x8ea2ff}));};
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  
+  const portal=new THREE.Mesh(new THREE.TorusGeometry(2,0.16,14,80),M(0xc084fc,{emissive:0x331155})); group.add(portal);
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.85,0),M(0x38bdf8,{emissive:0x113355})); group.add(core);
+  const cols=[0xf472b6,0xfacc15,0x4ade80,0xfb923c]; const zones=[];
+  for(let i=0;i<4;i++){const s=sph(cols[i],0.42);s.userData.a=i/4*Math.PI*2;group.add(s);zones.push(s);}
+  var tick=(t)=>{portal.rotation.z=t*0.25;core.rotation.y=t*0.7;core.rotation.x=t*0.3;zones.forEach(s=>{const a=s.userData.a+t*0.5;s.position.set(Math.cos(a)*3.2,Math.sin(a)*1.5,Math.sin(a)*1.6);});};
+
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let drag=false,px=0,ry=0.4,rx=0.15;
+  canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-px)*0.008;px=e.clientX;}});
+  canvas.addEventListener('pointerup',()=>{drag=false;});
+  function resize(){const w=canvas.clientWidth||800,h=canvas.clientHeight||320;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  window.addEventListener('resize',resize); resize();
+  let t=0;
+  function frame(){ t+=0.016; if(!drag&&!reduced) ry+=0.0035; group.rotation.y=ry; group.rotation.x=rx;
+    if(typeof tick==='function') tick(t);
+    renderer.render(scene,camera); if(!reduced&&!document.hidden) requestAnimationFrame(frame); }
+  frame();
+ }
+}catch(e){/* guarded no-op: page works without WebGL/CDN */}
+</script>
+</body>
 </html>
